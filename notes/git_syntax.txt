@@ -1,0 +1,269 @@
+GIT - CÁC CÚ PHÁP CẦN NHỚ
+
+========================================
+1. KIỂM TRA
+========================================
+
+git status
+→ Xem trạng thái file
+
+git log
+→ Xem lịch sử commit
+
+git log --oneline
+→ Xem lịch sử commit dạng ngắn
+
+git diff
+→ Xem code đã thay đổi
+
+
+========================================
+2. CẤU HÌNH
+========================================
+
+git config --global user.name "Your Name"
+
+git config --global user.email "your@email.com"
+
+git config --list
+→ Xem cấu hình Git
+
+
+========================================
+3. TẠO / CLONE PROJECT
+========================================
+
+git init
+→ Khởi tạo Git trong project
+
+git clone <repository-url>
+→ Clone project từ remote repository
+
+
+========================================
+4. LÀM VIỆC VỚI FILE
+========================================
+
+git add <file>
+→ Add một file
+
+git add .
+→ Add tất cả file thay đổi
+
+git restore <file>
+→ Hủy thay đổi chưa commit của file
+
+git rm <file>
+→ Xóa file và báo cho Git
+
+
+========================================
+5. COMMIT
+========================================
+
+git commit -m "message"
+→ Tạo commit
+
+Cấu trúc:
+
+git commit -m "type: message"
+
+Ví dụ:
+
+git commit -m "feat: add login page"
+
+git commit -m "fix: fix navbar alignment"
+
+Các type thường dùng:
+
+feat      → chức năng mới
+fix       → sửa lỗi
+docs      → tài liệu
+style     → CSS / format
+refactor  → cải thiện code
+test      → test
+chore     → bảo trì / config
+build     → build / dependency
+
+
+========================================
+6. BRANCH
+========================================
+
+git branch
+→ Xem branch
+
+git branch <branch-name>
+→ Tạo branch
+
+git switch <branch-name>
+→ Chuyển branch
+
+git switch -c <branch-name>
+→ Tạo branch + chuyển sang branch
+
+git branch -d <branch-name>
+→ Xóa branch
+
+
+========================================
+7. MERGE
+========================================
+
+git merge <branch-name>
+→ Merge branch vào branch hiện tại
+
+Ví dụ:
+
+git switch main
+git merge feature/login
+
+
+========================================
+8. REMOTE
+========================================
+
+git remote -v
+→ Xem remote repository
+
+git remote add origin <repository-url>
+→ Thêm remote
+
+git remote remove origin
+→ Xóa remote
+
+
+========================================
+9. PUSH
+========================================
+
+git push
+→ Push branch hiện tại
+
+git push origin main
+→ Push branch main
+
+git push -u origin main
+→ Push lần đầu và thiết lập upstream
+
+
+========================================
+10. PULL / FETCH
+========================================
+
+git fetch
+→ Lấy thông tin mới từ remote
+→ Không tự merge vào code hiện tại
+
+git pull
+→ Lấy code mới từ remote + merge
+
+
+========================================
+11. RESET
+========================================
+
+git reset <file>
+→ Bỏ file khỏi staging
+
+git reset --soft HEAD~1
+→ Hủy commit nhưng giữ thay đổi
+
+git reset --hard HEAD~1
+→ Hủy commit và xóa thay đổi
+
+⚠ Cẩn thận với --hard
+
+
+========================================
+12. REVERT
+========================================
+
+git revert <commit-id>
+→ Tạo một commit mới để hoàn tác commit cũ
+
+An toàn hơn reset khi commit đã push lên remote.
+
+
+========================================
+13. STASH
+========================================
+
+git stash
+→ Cất tạm thay đổi
+
+git stash list
+→ Xem các stash
+
+git stash pop
+→ Lấy thay đổi từ stash ra
+
+
+========================================
+14. TAG
+========================================
+
+git tag
+→ Xem tag
+
+git tag v1.0.0
+→ Tạo tag
+
+git push origin v1.0.0
+→ Push tag
+
+
+========================================
+15. QUY TRÌNH HẰNG NGÀY
+========================================
+
+git status
+
+git pull
+
+git switch -c feature/login
+
+# Code...
+
+git status
+
+git add .
+
+git commit -m "feat: add login page"
+
+git push -u origin feature/login
+
+
+========================================
+16. CẤU TRÚC CẦN NHỚ NHẤT
+========================================
+
+Working Directory
+       ↓
+   git add
+       ↓
+Staging Area
+       ↓
+  git commit
+       ↓
+Local Repository
+       ↓
+   git push
+       ↓
+Remote Repository
+
+
+========================================
+17. 10 LỆNH QUAN TRỌNG NHẤT
+========================================
+
+git clone
+git status
+git add
+git commit
+git push
+git pull
+git fetch
+git branch
+git switch
+git merge

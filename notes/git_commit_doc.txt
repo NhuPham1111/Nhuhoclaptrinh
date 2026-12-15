@@ -1,0 +1,81 @@
+GIT COMMIT
+
+1. Cú pháp cơ bản
+
+git add .
+git commit -m "type: message"
+git push
+
+
+2. Conventional Commits
+
+feat:      Thêm chức năng mới
+fix:       Sửa lỗi
+docs:      Cập nhật tài liệu
+style:     Thay đổi CSS / format code
+refactor:  Cải thiện cấu trúc code
+test:      Thêm hoặc sửa test
+chore:     Công việc bảo trì / cấu hình
+build:     Thay đổi build / config
+
+
+3. Ví dụ
+
+git commit -m "feat: add login page"
+
+git commit -m "fix: fix navbar alignment"
+
+git commit -m "docs: update README"
+
+git commit -m "style: update navbar styles"
+
+git commit -m "refactor: simplify user service"
+
+git commit -m "test: add login tests"
+
+git commit -m "chore: update dependencies"
+
+git commit -m "build: configure vite"
+
+
+4. Có scope
+
+Cú pháp:
+
+git commit -m "type(scope): message"
+
+Ví dụ:
+
+git commit -m "feat(karaoke): add lyrics component"
+
+git commit -m "fix(navbar): fix vertical alignment"
+
+git commit -m "refactor(api): simplify song service"
+
+
+5. Quy trình cơ bản
+
+git status
+
+git add .
+
+git commit -m "feat: add karaoke player"
+
+git push
+
+
+6. Quy tắc viết message
+
+- Viết ngắn gọn
+- Mô tả đúng thay đổi
+- Dùng tiếng Anh để thống nhất trong project
+- Không viết chung chung như: "update", "fix", "change code"
+
+7. Sửa commit message
+
+Sửa message commit cuối
+→ git commit --amend -m "message mới"
+
+Sửa message commit cũ
+→ git rebase -i
+→ đổi pick thành reword
